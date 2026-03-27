@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O.N.Precision | Cơ khí chính xác</title>
+  <meta name="description" content="Landing page giới thiệu công ty cơ khí chính xác O.N.Precision" />
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0d1b2a;
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.14);
+      --text: #eef4ff;
+      --muted: #a8b5c9;
+      --primary: #36d1dc;
+      --secondary: #5b86e5;
+      --accent: #8ef9f3;
+      --warning: #ffcc66;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --container: 1200px;
+      --header-h: 78px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(54,209,220,0.18), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(91,134,229,0.22), transparent 30%),
+        radial-gradient(circle at 50% 80%, rgba(142,249,243,0.10), transparent 30%),
+        linear-gradient(160deg, #050c18 0%, #081221 45%, #0b1625 100%);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 14px;
+      line-height: 1.1;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin: 0 auto 22px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: .9rem;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px var(--accent);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    header.scrolled {
+      background: rgba(4,10,18,0.72);
+      backdrop-filter: blur(16px);
+      border-color: rgba(255,255,255,0.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      min-height: var(--header-h);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 8px 25px rgba(54,209,220,.28);
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+      transition: color .25s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width .25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+
+    .nav-cta,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary,
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 16px 34px rgba(54,209,220,.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.12);
+      color: var(--text);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn:hover,
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(54,209,220,.18);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: white;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .hero {
+      min-height: calc(100vh - var(--header-h));
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 50px 0 30px;
+    }
+
+    #particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .95;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.7rem, 5vw, 5.6rem);
+      line-height: .95;
+      margin: 0 0 18px;
+      letter-spacing: -.04em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 48%, #7eb9ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-tags span,
+    .chip {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+      color: #dbe9ff;
+      font-size: .92rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 580px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(12px);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .orb.one {
+      width: 220px; height: 220px;
+      background: radial-gradient(circle at 30% 30%, rgba(54,209,220,.85), rgba(54,209,220,.05));
+      top: 70px; right: 40px;
+    }
+
+    .orb.two {
+      width: 280px; height: 280px;
+      background: radial-gradient(circle at 30% 30%, rgba(91,134,229,.65), rgba(91,134,229,.04));
+      bottom: 40px; left: 0;
+      animation-delay: -2.2s;
+    }
+
+    .glass-card {
+      position: absolute;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .main-panel {
+      width: min(100%, 480px);
+      padding: 24px;
+      top: 56px;
+      z-index: 2;
+    }
+
+    .main-panel .screen {
+      height: 310px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02)),
+        radial-gradient(circle at 20% 20%, rgba(54,209,220,.16), transparent 35%),
+        linear-gradient(135deg, #0f2138, #0b1527);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .machine-grid {
+      position: absolute;
+      inset: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .machine-grid div {
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .machine-grid div::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.12) 30%, transparent 60%);
+      transform: translateX(-120%);
+      animation: shine 4s linear infinite;
+    }
+
+    .machine-grid div:nth-child(2)::before { animation-delay: .6s; }
+    .machine-grid div:nth-child(3)::before { animation-delay: 1.2s; }
+    .machine-grid div:nth-child(4)::before { animation-delay: 1.8s; }
+    .machine-grid div:nth-child(5)::before { animation-delay: 2.4s; }
+    .machine-grid div:nth-child(6)::before { animation-delay: 3s; }
+
+    .stat-float {
+      right: -30px;
+      bottom: 64px;
+      width: 240px;
+      padding: 20px;
+      z-index: 3;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .stat-float h3,
+    .mini-panel h3,
+    .quality-box h3 {
+      margin: 0 0 10px;
+      font-size: .92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .big-number {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1;
+      letter-spacing: -.03em;
+    }
+
+    .mini-panel {
+      left: -10px;
+      top: 10px;
+      width: 220px;
+      padding: 18px;
+      z-index: 4;
+      animation: float 8s ease-in-out infinite;
+      animation-delay: -1.8s;
+    }
+
+    .mini-progress {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .mini-progress span {
+      display: block;
+      height: 100%;
+      width: 89%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      animation: pulseWidth 3.5s ease-in-out infinite;
+    }
+
+    .quality-box {
+      left: 40px;
+      bottom: -10px;
+      width: 230px;
+      padding: 20px;
+      z-index: 3;
+      animation: float 7.5s ease-in-out infinite;
+      animation-delay: -.9s;
+    }
+
+    .quality-badge {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-top: 10px;
+      font-weight: 700;
+      background: rgba(142,249,243,.12);
+      color: var(--accent);
+      border: 1px solid rgba(142,249,243,.22);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 52px;
+    }
+
+    .stat-card,
+    .service-card,
+    .feature-card,
+    .process-step,
+    .contact-card,
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+
+    .stat-card {
+      padding: 24px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before,
+    .service-card::before,
+    .feature-card::before,
+    .contact-card::before,
+    .info-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -30% -60% auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(54,209,220,.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .stat-card:hover,
+    .service-card:hover,
+    .feature-card:hover,
+    .process-step:hover,
+    .contact-card:hover,
+    .info-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(142,249,243,.3);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.28);
+    }
+
+    .stat-card .value {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      letter-spacing: -.03em;
+    }
+
+    .stat-card .label,
+    .stat-card .small,
+    .service-card p,
+    .feature-card p,
+    .process-step p,
+    .contact-card p,
+    .info-card p,
+    .list li,
+    .quality-list li,
+    .machine-list li {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .about-grid,
+    .quality-grid,
+    .contact-grid,
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .info-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .list,
+    .quality-list,
+    .machine-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .list li,
+    .quality-list li,
+    .machine-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .list li::before,
+    .quality-list li::before,
+    .machine-list li::before {
+      content: "✓";
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: rgba(54,209,220,.12);
+      color: var(--accent);
+      border: 1px solid rgba(54,209,220,.18);
+      font-size: .85rem;
+      font-weight: 800;
+    }
+
+    .visual-stack {
+      min-height: 100%;
+      position: relative;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .visual-stack::before {
+      content: "";
+      position: absolute;
+      inset: -20% auto auto -10%;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(91,134,229,.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .capsule-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .diagram {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .diagram .box {
+      min-height: 132px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diagram .box strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .box::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(54,209,220,.18), transparent 70%);
+    }
+
+    .services-grid,
+    .features-grid,
+    .process-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .service-card,
+    .feature-card,
+    .process-step,
+    .contact-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, rgba(54,209,220,.18), rgba(91,134,229,.18));
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    h3.card-title {
+      font-size: 1.2rem;
+      margin: 0 0 10px;
+    }
+
+    .process-step {
+      padding-top: 62px;
+    }
+
+    .step-number {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: rgba(255,255,255,.22);
+      letter-spacing: .2em;
+    }
+
+    .quality-panel,
+    .machine-panel {
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quality-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .metric {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-card form {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .field {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
+      color: white;
+      outline: none;
+      transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+      font: inherit;
+    }
+
+    .field:focus {
+      border-color: rgba(142,249,243,.4);
+      box-shadow: 0 0 0 4px rgba(54,209,220,.10);
+      background: rgba(255,255,255,.07);
+    }
+
+    textarea.field {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .contact-item .bullet {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(54,209,220,.18), rgba(91,134,229,.18));
+      border: 1px solid rgba(255,255,255,.1);
+      flex: 0 0 42px;
+    }
+
+    .cta-band {
+      padding: 40px;
+      border-radius: calc(var(--radius) + 4px);
+      background:
+        linear-gradient(135deg, rgba(54,209,220,.16), rgba(91,134,229,.16)),
+        rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tilt {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(54,209,220,.14) 0%, rgba(54,209,220,.06) 35%, transparent 70%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      mix-blend-mode: screen;
+      transition: opacity .25s ease;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      box-shadow: 0 18px 36px rgba(54,209,220,.28);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px);
+      transition: .3s ease;
+      z-index: 60;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .popup-trigger {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .popup-trigger::after {
+      content: "Nhấn để xem thêm";
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: .25s ease;
+      pointer-events: none;
+    }
+
+    .popup-trigger:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 16, 0.72);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: min(86vh, 900px);
+      overflow: auto;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)),
+        linear-gradient(135deg, #0b1625, #08111d);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px rgba(0,0,0,.42);
+      padding: 28px 28px 24px;
+      position: relative;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.1;
+    }
+
+    .modal-subtitle {
+      margin: 8px 0 0;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-size: .82rem;
+    }
+
+    .modal-close {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: .25s ease;
+      flex: 0 0 46px;
+    }
+
+    .modal-close:hover {
+      background: rgba(255,255,255,.1);
+      transform: translateY(-2px);
+    }
+
+    .modal-body {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1rem;
+    }
+
+    .modal-body p {
+      margin: 0 0 12px;
+    }
+
+    .modal-body ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(8,18,32,.92);
+      border: 1px solid rgba(142,249,243,.2);
+      color: white;
+      padding: 14px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes shine {
+      100% { transform: translateX(120%); }
+    }
+
+    @keyframes pulseWidth {
+      0%, 100% { width: 87%; }
+      50% { width: 94%; }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .about-grid,
+      .quality-grid,
+      .contact-grid,
+      .capability-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .features-grid,
+      .process-grid,
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-visual {
+        min-height: 500px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .section { padding: 82px 0; }
+
+      .nav-links,
+      .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+
+      .mobile-menu {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: calc(var(--header-h) - 6px);
+        background: rgba(6,12,20,.96);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255,255,255,.09);
+        border-radius: 22px;
+        padding: 16px;
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        box-shadow: var(--shadow);
+      }
+
+      .mobile-menu.show { display: flex; }
+      .mobile-menu a {
+        padding: 12px 14px;
+        border-radius: 14px;
+        color: var(--muted);
+      }
+      .mobile-menu a:hover {
+        background: rgba(255,255,255,.05);
+        color: white;
+      }
+
+      .hero { min-height: auto; padding-top: 32px; }
+      .hero h1 { font-size: clamp(2.4rem, 10vw, 3.6rem); }
+      .hero-visual { min-height: 430px; }
+      .main-panel {
+        position: relative;
+        top: 0;
+        width: 100%;
+      }
+      .mini-panel, .stat-float, .quality-box {
+        position: absolute;
+        transform: scale(.92);
+      }
+      .mini-panel { left: 0; top: -10px; }
+      .stat-float { right: 0; bottom: 30px; }
+      .quality-box { left: 10px; bottom: -20px; }
+
+      .services-grid,
+      .features-grid,
+      .process-grid,
+      .stats-strip,
+      .quality-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .diagram { grid-template-columns: 1fr; }
+      .cta-band { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header id="header">
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="brand-mark">ON</span>
+        <span>O.N.PRECISION</span>
+      </a>
+
+      <nav class="nav-links" id="desktopNav">
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#services">Dịch vụ</a>
+        <a href="#quality">Chất lượng</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+
+      <a href="#contact" class="nav-cta">Nhận tư vấn</a>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#services">Dịch vụ</a>
+        <a href="#quality">Chất lượng</a>
+        <a href="#contact">Liên hệ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <canvas id="particles"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">Gia công CNC • Kiểm soát chất lượng • Độ chính xác cao</span>
+          <h1>
+            Giải pháp <span class="gradient-text">cơ khí chính xác</span><br />
+            cho sản xuất hiện đại
+          </h1>
+          <p>
+            O.N.Precision chuyên gia công chi tiết cơ khí chính xác, đáp ứng yêu cầu khắt khe về dung sai, bề mặt và tính ổn định trong sản xuất hàng loạt. Chúng tôi đồng hành cùng khách hàng từ bản vẽ, mẫu thử đến sản xuất và kiểm soát chất lượng đầu ra.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Bắt đầu dự án</a>
+            <a href="#services" class="btn btn-secondary">Xem năng lực</a>
+          </div>
+
+          <div class="hero-tags">
+            <span>CNC Milling</span>
+            <span>CNC Turning</span>
+            <span>Assembly</span>
+            <span>QC & Inspection</span>
+            <span>ISO-Oriented Process</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="orb one"></div>
+          <div class="orb two"></div>
+
+          <div class="glass-card main-panel tilt">
+            <div class="screen">
+              <div class="machine-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card mini-panel tilt">
+            <h3>Tỷ lệ giao hàng đúng hạn</h3>
+            <p class="big-number">98.5%</p>
+            <div class="mini-progress"><span></span></div>
+          </div>
+
+          <div class="glass-card stat-float tilt">
+            <h3>Năng lực sản xuất</h3>
+            <p class="big-number"><span class="counter" data-target="24">0</span>/7</p>
+            <p class="section-desc" style="margin: 10px 0 0; font-size: .95rem;">Sẵn sàng đáp ứng đơn hàng mẫu, đơn hàng lặp và sản lượng tăng tốc.</p>
+          </div>
+
+          <div class="glass-card quality-box tilt">
+            <h3>Hệ thống kiểm soát</h3>
+            <p class="big-number">IQC / IPQC / OQC</p>
+            <span class="quality-badge">Truy xuất rõ ràng</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats-strip reveal">
+        <div class="stat-card tilt popup-trigger">
+          <div class="value"><span class="counter" data-target="15">0</span>+</div>
+          <div class="label">Năm kinh nghiệm trong gia công cơ khí chính xác</div>
+        </div>
+        <div class="stat-card tilt popup-trigger">
+          <div class="value"><span class="counter" data-target="120">0</span>+</div>
+          <div class="label">Dự án OEM / ODM và chi tiết tùy chỉnh đã triển khai</div>
+        </div>
+        <div class="stat-card tilt popup-trigger">
+          <div class="value">±<span class="counter" data-target="5">0</span>μm</div>
+          <div class="label">Khả năng kiểm soát dung sai cho chi tiết quan trọng</div>
+        </div>
+        <div class="stat-card tilt popup-trigger">
+          <div class="value"><span class="counter" data-target="99">0</span>%</div>
+          <div class="label">Cam kết kiểm tra và cải tiến liên tục theo yêu cầu khách hàng</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="info-card reveal popup-trigger">
+          <span class="eyebrow">Về O.N.Precision</span>
+          <h2 class="section-title">Chính xác trong từng chi tiết, bền vững trong từng quy trình</h2>
+          <p class="section-desc">
+            Chúng tôi cung cấp giải pháp gia công và hoàn thiện linh kiện cơ khí cho nhiều lĩnh vực như điện tử, tự động hóa, thiết bị công nghiệp, jig-fixture và cụm lắp ráp. Mỗi công đoạn được xây dựng theo luồng kiểm soát rõ ràng để giảm rủi ro và tăng tính ổn định sản phẩm.
+          </p>
+          <ul class="list">
+            <li>Hỗ trợ từ tiếp nhận bản vẽ, phân tích kỹ thuật đến đề xuất quy trình phù hợp.</li>
+            <li>Kiểm soát nguyên liệu đầu vào, quá trình và thành phẩm theo biểu mẫu chuẩn hóa.</li>
+            <li>Tập trung vào độ chính xác, truy xuất, giao hàng đúng hạn và tối ưu chi phí.</li>
+          </ul>
+        </div>
+
+        <div class="visual-stack reveal tilt">
+          <div class="capsule-row">
+            <span class="chip">Drawing Review</span>
+            <span class="chip">Process Control</span>
+            <span class="chip">Traceability</span>
+            <span class="chip">Continuous Improvement</span>
+          </div>
+          <div class="diagram">
+            <div class="box">
+              <strong>Tiếp nhận yêu cầu</strong>
+              <p>Phân tích bản vẽ, vật liệu, dung sai, bề mặt và sản lượng.</p>
+            </div>
+            <div class="box">
+              <strong>Lập quy trình</strong>
+              <p>Xây dựng route công nghệ, đồ gá, kế hoạch QC và thời gian sản xuất.</p>
+            </div>
+            <div class="box">
+              <strong>Gia công & kiểm tra</strong>
+              <p>Kiểm soát tại chỗ, đo lường định kỳ, giám sát các đặc tính trọng yếu.</p>
+            </div>
+            <div class="box">
+              <strong>Giao hàng ổn định</strong>
+              <p>Đóng gói, truy xuất lô, báo cáo chất lượng và phản hồi nhanh.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="reveal" style="max-width: 760px; margin-bottom: 28px;">
+          <span class="eyebrow">Dịch vụ cốt lõi</span>
+          <h2 class="section-title">Năng lực sản xuất linh hoạt cho chi tiết và cụm lắp ráp</h2>
+          <p class="section-desc">
+            O.N.Precision cung cấp chuỗi giá trị từ gia công đơn chiếc, thử mẫu, sản xuất hàng loạt đến lắp ráp và kiểm tra cuối cùng.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal tilt popup-trigger">
+            <div class="icon">⚙️</div>
+            <h3 class="card-title">Gia công CNC Milling</h3>
+            <p>Phù hợp chi tiết phức tạp, nhiều bề mặt, yêu cầu vị trí tương quan và bề mặt ổn định.</p>
+          </article>
+
+          <article class="service-card reveal tilt popup-trigger">
+            <div class="icon">🧩</div>
+            <h3 class="card-title">Gia công CNC Turning</h3>
+            <p>Chuyên cho trục, bushing, pin, fitting và các chi tiết tròn xoay độ chính xác cao.</p>
+          </article>
+
+          <article class="service-card reveal tilt popup-trigger">
+            <div class="icon">🔬</div>
+            <h3 class="card-title">Kiểm tra chất lượng</h3>
+            <p>Đo kích thước, ngoại quan, độ nhám, độ cứng và xác nhận đặc tính theo bản vẽ.</p>
+          </article>
+
+          <article class="service-card reveal tilt popup-trigger">
+            <div class="icon">🛠️</div>
+            <h3 class="card-title">Lắp ráp cơ khí</h3>
+            <p>Lắp ráp cụm cơ khí, bán thành phẩm và kiểm tra chức năng trước khi xuất hàng.</p>
+          </article>
+
+          <article class="service-card reveal tilt popup-trigger">
+            <div class="icon">📐</div>
+            <h3 class="card-title">Xử lý bản vẽ kỹ thuật</h3>
+            <p>Review bản vẽ, xác nhận dung sai, vật liệu, xử lý bề mặt và điểm cần làm rõ.</p>
+          </article>
+
+          <article class="service-card reveal tilt popup-trigger">
+            <div class="icon">🚚</div>
+            <h3 class="card-title">Đóng gói & giao hàng</h3>
+            <p>Đóng gói an toàn, kiểm đếm theo lot, hỗ trợ truy xuất và chuẩn hóa tài liệu giao hàng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capability">
+      <div class="container capability-grid">
+        <div class="machine-panel reveal popup-trigger">
+          <span class="eyebrow">Thiết bị & vật liệu</span>
+          <h2 class="section-title">Đáp ứng đa dạng yêu cầu gia công</h2>
+          <p class="section-desc">
+            Từ vật liệu kim loại đến nhựa kỹ thuật, O.N.Precision tối ưu phương án sản xuất theo độ khó chi tiết, sản lượng và yêu cầu đầu ra.
+          </p>
+          <ul class="machine-list">
+            <li>Vật liệu: thép, inox, nhôm, đồng, nhựa kỹ thuật, vật liệu đặc thù theo yêu cầu.</li>
+            <li>Công đoạn hỗ trợ: taro, khoan, doa, mài, xử lý bề mặt, đánh dấu, làm sạch.</li>
+            <li>Tài liệu đi kèm: CO/CQ, mill sheet, báo cáo kiểm tra, hồ sơ truy xuất khi cần.</li>
+          </ul>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal tilt popup-trigger">
+            <div class="icon">📊</div>
+            <h3 class="card-title">Quản lý tiến độ</h3>
+            <p>Theo dõi từng công đoạn để phản hồi nhanh và giữ cam kết giao hàng.</p>
+          </article>
+          <article class="feature-card reveal tilt popup-trigger">
+            <div class="icon">🧠</div>
+            <h3 class="card-title">Tư duy cải tiến</h3>
+            <p>Liên tục tối ưu thao tác, giảm lỗi, nâng cao tính lặp lại của quy trình.</p>
+          </article>
+          <article class="feature-card reveal tilt popup-trigger">
+            <div class="icon">📝</div>
+            <h3 class="card-title">Hồ sơ rõ ràng</h3>
+            <p>Chuẩn hóa phiếu kiểm, tiêu chuẩn thao tác và biểu mẫu báo cáo.</p>
+          </article>
+          <article class="feature-card reveal tilt popup-trigger">
+            <div class="icon">🔁</div>
+            <h3 class="card-title">Sản xuất linh hoạt</h3>
+            <p>Hỗ trợ đơn hàng mẫu, thay đổi thiết kế và nhu cầu tăng giảm sản lượng.</p>
+          </article>
+          <article class="feature-card reveal tilt popup-trigger">
+            <div class="icon">🧪</div>
+            <h3 class="card-title">Kiểm soát đầu vào</h3>
+            <p>Đối chiếu vật liệu, chứng chỉ và đặc tính trọng yếu trước khi đưa vào sản xuất.</p>
+          </article>
+          <article class="feature-card reveal tilt popup-trigger">
+            <div class="icon">🤝</div>
+            <h3 class="card-title">Hợp tác dài hạn</h3>
+            <p>Phản hồi kỹ thuật nhanh, tinh thần đồng hành và hỗ trợ cải tiến cùng khách hàng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="reveal" style="max-width: 760px; margin-bottom: 28px;">
+          <span class="eyebrow">Quy trình làm việc</span>
+          <h2 class="section-title">Rõ ràng từ yêu cầu đến thành phẩm</h2>
+          <p class="section-desc">
+            Mỗi bước đều được xây dựng để giảm sai lệch, tăng tốc độ phản hồi và bảo vệ chất lượng đầu ra.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step reveal tilt popup-trigger">
+            <span class="step-number">01</span>
+            <h3 class="card-title">Tiếp nhận & phân tích</h3>
+            <p>Thu thập thông tin bản vẽ, tiêu chuẩn, vật liệu, số lượng và mốc giao hàng.</p>
+          </article>
+          <article class="process-step reveal tilt popup-trigger">
+            <span class="step-number">02</span>
+            <h3 class="card-title">Báo giá & xác nhận</h3>
+            <p>Đề xuất phương án sản xuất, lead time, điểm kiểm soát và chi phí hợp lý.</p>
+          </article>
+          <article class="process-step reveal tilt popup-trigger">
+            <span class="step-number">03</span>
+            <h3 class="card-title">Lập kế hoạch sản xuất</h3>
+            <p>Chuẩn bị máy, đồ gá, nguyên liệu, biểu mẫu kiểm tra và lịch chạy hàng.</p>
+          </article>
+          <article class="process-step reveal tilt popup-trigger">
+            <span class="step-number">04</span>
+            <h3 class="card-title">Gia công & kiểm tra</h3>
+            <p>Thực hiện gia công theo route, giám sát đặc tính trọng yếu và xử lý bất thường.</p>
+          </article>
+          <article class="process-step reveal tilt popup-trigger">
+            <span class="step-number">05</span>
+            <h3 class="card-title">Lắp ráp / hoàn thiện</h3>
+            <p>Thực hiện công đoạn phụ trợ, vệ sinh, lắp ráp, kiểm tra chức năng và ngoại quan.</p>
+          </article>
+          <article class="process-step reveal tilt popup-trigger">
+            <span class="step-number">06</span>
+            <h3 class="card-title">Đóng gói & giao hàng</h3>
+            <p>Đảm bảo truy xuất, chứng từ và đóng gói phù hợp trước khi xuất xưởng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quality">
+      <div class="container quality-grid">
+        <div class="quality-panel reveal popup-trigger">
+          <span class="eyebrow">Cam kết chất lượng</span>
+          <h2 class="section-title">Kiểm soát chất lượng là nền tảng của niềm tin</h2>
+          <p class="section-desc">
+            O.N.Precision xây dựng hệ thống kiểm soát chất lượng xuyên suốt từ nguyên liệu đầu vào, quá trình sản xuất đến thành phẩm giao khách hàng. Dữ liệu kiểm tra được lưu trữ có hệ thống để phục vụ truy xuất và cải tiến.
+          </p>
+          <ul class="quality-list">
+            <li>Kiểm tra vật liệu, mill sheet và đối chiếu tiêu chuẩn kỹ thuật trước sản xuất.</li>
+            <li>Thiết lập checkpoints cho các đặc tính quan trọng theo bản vẽ và yêu cầu khách hàng.</li>
+            <li>Xử lý bất thường theo luồng rõ ràng, hạn chế rủi ro lặp lại và bảo vệ tiến độ.</li>
+          </ul>
+        </div>
+
+        <div class="quality-panel reveal tilt popup-trigger">
+          <h3 class="card-title" style="font-size: 1.35rem; margin-bottom: 12px;">Chỉ số vận hành nổi bật</h3>
+          <div class="quality-metrics">
+            <div class="metric">
+              <strong><span class="counter" data-target="100">0</span>%</strong>
+              <span class="section-desc" style="margin:0; font-size:.95rem;">Đơn hàng được kiểm tra trước xuất</span>
+            </div>
+            <div class="metric">
+              <strong><span class="counter" data-target="48">0</span>h</strong>
+              <span class="section-desc" style="margin:0; font-size:.95rem;">Phản hồi nhanh cho vấn đề kỹ thuật</span>
+            </div>
+            <div class="metric">
+              <strong><span class="counter" data-target="95">0</span>%</strong>
+              <span class="section-desc" style="margin:0; font-size:.95rem;">Lô hàng ổn định sau cải tiến</span>
+            </div>
+            <div class="metric">
+              <strong><span class="counter" data-target="24">0</span>/7</strong>
+              <span class="section-desc" style="margin:0; font-size:.95rem;">Theo dõi tiến độ & hỗ trợ đơn hàng</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card reveal">
+          <span class="eyebrow">Kết nối với chúng tôi</span>
+          <h2 class="section-title">Sẵn sàng đồng hành cùng dự án của bạn</h2>
+          <p class="section-desc">
+            Hãy gửi thông tin bản vẽ, vật liệu, số lượng và yêu cầu kỹ thuật. Đội ngũ O.N.Precision sẽ phản hồi với giải pháp phù hợp và nhanh chóng.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item popup-trigger">
+              <div class="bullet">📍</div>
+              <div>
+                <strong>Địa chỉ</strong>
+                <p>Thêm địa chỉ công ty tại đây</p>
+              </div>
+            </div>
+            <div class="contact-item popup-trigger">
+              <div class="bullet">📞</div>
+              <div>
+                <strong>Hotline</strong>
+                <p>Thêm số điện thoại tại đây</p>
+              </div>
+            </div>
+            <div class="contact-item popup-trigger">
+              <div class="bullet">✉️</div>
+              <div>
+                <strong>Email</strong>
+                <p>Thêm email liên hệ tại đây</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal tilt">
+          <h3 class="card-title" style="font-size: 1.35rem; margin-bottom: 8px;">Gửi yêu cầu nhanh</h3>
+          <p class="section-desc" style="font-size:.98rem; margin-bottom: 12px;">Biểu mẫu demo bằng HTML/CSS/JS. Có thể nối tiếp sang Formspree, Google Apps Script hoặc backend riêng.</p>
+          <form id="contactForm">
+            <input class="field" type="text" name="name" placeholder="Tên của bạn" required />
+            <input class="field" type="email" name="email" placeholder="Email" required />
+            <input class="field" type="text" name="company" placeholder="Tên công ty" />
+            <textarea class="field" name="message" placeholder="Mô tả yêu cầu dự án, vật liệu, dung sai, số lượng..." required></textarea>
+            <button class="btn btn-primary" type="submit">Gửi thông tin</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container reveal">
+        <div class="cta-band">
+          <div>
+            <h2 style="margin:0 0 10px; font-size: clamp(1.8rem, 4vw, 2.8rem);">O.N.Precision — chuẩn xác để tạo nên khác biệt</h2>
+            <p class="section-desc" style="margin:0; max-width: 700px;">Một landing page hiện đại, chuyển động mượt, sẵn sàng dùng để giới thiệu doanh nghiệp, năng lực sản xuất và chuyển đổi khách hàng tiềm năng.</p>
+          </div>
+          <a href="#home" class="btn btn-secondary">Xem lại từ đầu</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <div class="modal-overlay" id="contentModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <p class="modal-subtitle">O.N.Precision Detail</p>
+          <h3 class="modal-title" id="modalTitle">Chi tiết nội dung</h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Đóng popup">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 O.N.Precision. All rights reserved.</div>
+      <div>Thiết kế landing page bằng HTML • CSS • JavaScript</div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Lên đầu trang">↑</button>
+  <div class="toast" id="toast">Đã gửi demo thành công ✨</div>
+
+  <script>
+    const header = document.getElementById('header');
+    const backToTop = document.getElementById('backToTop');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navLinks = [...document.querySelectorAll('.nav-links a, .mobile-menu a')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const revealEls = document.querySelectorAll('.reveal');
+    const counters = document.querySelectorAll('.counter');
+    const toast = document.getElementById('toast');
+    const form = document.getElementById('contactForm');
+    const glow = document.getElementById('cursorGlow');
+    const modal = document.getElementById('contentModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+    const popupTriggers = document.querySelectorAll('.popup-trigger');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('show', y > 400);
+
+      document.querySelectorAll('.hero-visual .glass-card').forEach((card, i) => {
+        const speed = (i + 1) * 0.015;
+        card.style.transform = `translateY(${y * speed}px)`;
+      });
+
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 120;
+        const height = section.offsetHeight;
+        if (y >= top && y < top + height) current = section.id;
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('show');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('show'));
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.16 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    const animateCounter = (el) => {
+      const target = Number(el.dataset.target || 0);
+      let count = 0;
+      const duration = 1600;
+      const start = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        count = Math.floor(target * eased);
+        el.textContent = count;
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    document.querySelectorAll('.tilt').forEach(card => {
+      let raf;
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rotateY = (px - 0.5) * 10;
+        const rotateX = (0.5 - py) * 10;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+      });
+
+      card.addEventListener('mouseleave', () => {
+        cancelAnimationFrame(raf);
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.reset();
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    });
+
+    function getSectionName(el) {
+      const section = el.closest('section');
+      if (!section) return 'Nội dung chi tiết';
+      const map = {
+        home: 'Trang chủ',
+        about: 'Giới thiệu',
+        services: 'Dịch vụ',
+        capability: 'Năng lực',
+        process: 'Quy trình',
+        quality: 'Chất lượng',
+        contact: 'Liên hệ'
+      };
+      return map[section.id] || 'Nội dung chi tiết';
+    }
+
+    function buildModalContent(trigger) {
+      const titleEl = trigger.querySelector('.card-title, .section-title, strong, .label');
+      const valueEl = trigger.querySelector('.value, .big-number, .metric strong');
+      const textNodes = [...trigger.querySelectorAll('p, li, .section-desc, .label, .small, span')]
+        .map(el => el.textContent.trim())
+        .filter(Boolean);
+
+      let title = titleEl ? titleEl.textContent.trim() : getSectionName(trigger);
+      if (valueEl && !title.includes(valueEl.textContent.trim())) {
+        title = `${title} — ${valueEl.textContent.trim()}`;
+      }
+
+      const uniqueTexts = [...new Set(textNodes)].filter(text => text !== title);
+      const intro = uniqueTexts[0] || 'Thông tin chi tiết của mục này đang được hiển thị dưới dạng popup để người xem đọc nhanh mà không cần rời section hiện tại.';
+      const bullets = uniqueTexts.slice(1, 6);
+
+      modalTitle.textContent = title;
+      modalBody.innerHTML = `
+        <p><strong>Thuộc khu vực:</strong> ${getSectionName(trigger)}</p>
+        <p>${intro}</p>
+        ${bullets.length ? `<ul>${bullets.map(item => `<li>${item}</li>`).join('')}</ul>` : `<p>Nội dung này có thể được thay bằng mô tả mở rộng, hình ảnh, video, bảng thông số hoặc CTA riêng theo nhu cầu của công ty.</p>`}
+      `;
+    }
+
+    function openModal(trigger) {
+      buildModalContent(trigger);
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+    }
+
+    popupTriggers.forEach(trigger => {
+      trigger.addEventListener('click', () => openModal(trigger));
+      trigger.setAttribute('tabindex', '0');
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(trigger);
+        }
+      });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    window.addEventListener('mouseleave', () => {
+      glow.style.opacity = '.3';
+    });
+
+    window.addEventListener('mouseenter', () => {
+      glow.style.opacity = '1';
+    });
+
+    // Particles background
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let w, h;
+
+    function resizeCanvas() {
+      w = canvas.width = canvas.offsetWidth * devicePixelRatio;
+      h = canvas.height = canvas.offsetHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      createParticles();
+    }
+
+    function createParticles() {
+      const amount = window.innerWidth < 768 ? 34 : 62;
+      particles = Array.from({ length: amount }, () => ({
+        x: Math.random() * canvas.offsetWidth,
+        y: Math.random() * canvas.offsetHeight,
+        r: Math.random() * 2.2 + .8,
+        dx: (Math.random() - .5) * .35,
+        dy: (Math.random() - .5) * .35,
+      }));
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.offsetWidth) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.offsetHeight) p.dy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(180, 235, 255, 0.75)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 110) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(120, 200, 255, ${0.12 - dist / 1000})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(drawParticles);
+    }
+
+    resizeCanvas();
+    drawParticles();
+    window.addEventListener('resize', resizeCanvas);
+  </script>
+</body>
+</html>
